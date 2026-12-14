@@ -16,7 +16,14 @@ class RiskLimits:
     max_consecutive_losses: int = 5
 
 
+def _is_number(value):
+    """True for finite int/float, False for bool, None, str and NaN/inf."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
 def position_size(equity, entry, stop, risk_pct=0.01, max_position_pct=0.10):
+    if not (_is_number(equity) and _is_number(entry) and _is_number(stop)):
+        return 0
     per_share = abs(entry - stop)
     if equity <= 0 or entry <= 0 or per_share <= 0:
         return 0
@@ -36,10 +43,21 @@ class KillSwitch:
             return
         self.tripped, self.reason = True, reason
         if self._alert:
-            self._alert("critical", "kill_switch_tripped", {"reason": reason})
+            try:
+                self._alert("critical", "kill_switch_tripped", {"reason": reason})
+            except Exception:  # an alert problem must never block the trip
+                pass
 
-    def reset(self):
+    def reset(self, reason=""):
+        """Clear the switch only with an explicit operator reason. Returns True on success.
+
+        The reason is required so a reset leaves a trace in the caller's log. A reset with
+        no reason is refused, because clearing a safety stop is a deliberate act.
+        """
+        if not isinstance(reason, str) or not reason.strip():
+            return False
         self.tripped, self.reason = False, ""
+        return True
 
 
 class RiskGate:
@@ -65,26 +83,58 @@ class RiskGate:
             self.kill.trip("losing streak")
 
     def approve(self, order, account):
-        """order: symbol, side, qty, price, stop. account: equity, start_equity, open_positions."""
+        """Check one order. Returns (allowed, reason). Never raises.
+
+        order:   symbol, side ("buy"|"sell"), qty, price, stop (buy only),
+                 position_qty (sell only: units currently held).
+        account: equity, start_equity (session open), open_positions.
+
+        Any missing or malformed input is refused. A missing session-open equity is
+        refused too, because the daily-loss guard cannot run without it.
+        """
         lim = self.limits
         if self.kill.tripped:
             return False, f"kill switch: {self.kill.reason}"
-        eq, start = account["equity"], account["start_equity"]
-        if start > 0 and (start - eq) / start >= lim.max_daily_loss_pct:
+        if not isinstance(order, dict) or not isinstance(account, dict):
+            return False, "order and account must be dicts"
+
+        eq, start = account.get("equity"), account.get("start_equity")
+        if not _is_number(eq):
+            return False, "equity must be a finite number"
+        if not _is_number(start) or start <= 0:
+            self.kill.trip("session open equity unavailable")
+            return False, "session open equity unavailable"
+
+        if (start - eq) / start >= lim.max_daily_loss_pct:
             self.kill.trip("daily loss limit")
             return False, "daily loss limit"
-        if order["qty"] <= 0:
-            return False, "qty must be positive"
-        if order["side"] == "buy":
-            if not order.get("stop"):
-                return False, "buy requires a stop"
-            if account["open_positions"] >= lim.max_open_positions:
+
+        side, qty, price = order.get("side"), order.get("qty"), order.get("price")
+        if side not in ("buy", "sell"):
+            return False, "side must be buy or sell"
+        if not _is_number(qty) or qty <= 0:
+            return False, "qty must be a positive number"
+        if not _is_number(price) or price <= 0:
+            return False, "price must be a positive number"
+
+        if side == "buy":
+            stop = order.get("stop")
+            if not _is_number(stop) or stop <= 0:
+                return False, "buy requires a positive stop"
+            open_positions = account.get("open_positions", 0)
+            if not _is_number(open_positions) or open_positions < 0:
+                return False, "open_positions must be a number"
+            if open_positions >= lim.max_open_positions:
                 return False, "max open positions"
-            allowed = position_size(eq, order["price"], order["stop"],
-                                    lim.risk_per_trade, lim.max_position_pct)
-            if order["qty"] > allowed:
-                return False, f"qty {order['qty']} exceeds allowed {allowed}"
-        if order["qty"] * order["price"] > lim.max_order_notional:
+            allowed = position_size(eq, price, stop, lim.risk_per_trade, lim.max_position_pct)
+            if qty > allowed:
+                return False, f"qty {qty} exceeds allowed {allowed}"
+        else:
+            held = order.get("position_qty")
+            if not _is_number(held) or held < qty:
+                return False, "sell exceeds position"
+
+        if qty * price > lim.max_order_notional:
             return False, "max order notional"
         now = self._clock()
         while self._orders and now - self._orders[0] > 60:
