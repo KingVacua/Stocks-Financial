@@ -27,7 +27,7 @@ jobs:
       - name: Install test dependencies
         # The hook runs pytest when it finds it. Without pytest it falls back to
         # unittest, which cannot run this suite.
-        run: pip install --disable-pip-version-check --retries 3 --timeout 60 pytest
+        run: pip install --disable-pip-version-check --retries 3 --timeout 60 pytest==9.2.0
 
       - name: Run audit gates
         run: bash hooks/pre-push-audit.sh --check
