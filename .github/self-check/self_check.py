@@ -640,7 +640,7 @@ jobs:
           if git push --quiet origin HEAD:main; then
             echo "Status pushed."
           else
-            # Main moved while this job ran. Re-sync with main, keep this run's
+            # Main moved while this job ran. Re-sync with origin/main, keep this run's
             # status files, and try once more.
             echo "Push rejected; re-syncing with origin/main and retrying once."
             cp -a status "$RUNNER_TEMP/status"
@@ -696,7 +696,7 @@ jobs:
           if git push --quiet origin HEAD:main; then
             echo "Keepalive pushed."
           else
-            # Main moved while this job ran. Re-sync with origin/main, keep this job's
+            # Main moved while this job ran. Re-sync with origin/main, keep this run's
             # line, and try once more.
             echo "Push rejected; re-syncing with origin/main and retrying once."
             cp .github/keepalive.md "$RUNNER_TEMP/keepalive.md"
