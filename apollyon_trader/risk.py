@@ -4,6 +4,8 @@ import time
 from collections import deque
 from dataclasses import dataclass
 
+from .money import floor_shares
+
 
 @dataclass
 class RiskLimits:
@@ -81,12 +83,22 @@ def position_size(equity, entry, stop, risk_pct=0.01, max_position_pct=0.10):
     if risk_pct <= 0 or risk_pct > 1 or max_position_pct <= 0 or max_position_pct > 1:
         return 0
     try:
-        per_share = abs(entry - stop)
-        if not math.isfinite(per_share) or per_share <= 0:
+        eq = Decimal(str(equity))
+        entry_d = Decimal(str(entry))
+        per_share = abs(entry_d - Decimal(str(stop)))
+        if not per_share.is_finite() or per_share <= 0:
             return 0
-        by_risk = math.floor(equity * risk_pct / per_share)
-        by_cap = math.floor(equity * max_position_pct / entry)
-    except (OverflowError, TypeError, ValueError, ZeroDivisionError):
+        risk_ratio = eq * Decimal(str(risk_pct)) / per_share
+        cap_ratio = eq * Decimal(str(max_position_pct)) / entry_d
+        # Preserve the old float overflow guard: absurd results return 0.
+        limit = Decimal("1e308")
+        if not risk_ratio.is_finite() or not cap_ratio.is_finite():
+            return 0
+        if risk_ratio > limit or cap_ratio > limit:
+            return 0
+        by_risk = floor_shares(risk_ratio)
+        by_cap = floor_shares(cap_ratio)
+    except (DecimalException, OverflowError, TypeError, ValueError, ZeroDivisionError):
         return 0
     if by_risk <= 0 or by_cap <= 0:
         return 0
