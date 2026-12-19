@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
   "repo": "KingVacua/Stocks-Financial",
-  "changed_at": "2026-12-19T02:42:35Z",
-  "maintenance": false,
+  "changed_at": "2026-12-19T08:46:59Z",
+  "maintenance": true,
   "window_local": "02:00-03:00",
   "window_tz": "America/Chicago",
   "window_utc": "08:00-09:00 UTC",
   "repos": [
     {
       "repo": "KingVacua/Stocks-Financial",
-      "newest": {
-        "workflow": "self-check",
-        "sha": "3fe37d6",
-        "conclusion": "in_progress",
-        "started_at": "2026-12-19T02:42:21Z"
-      },
-      "late": [],
-      "failed": [],
-      "healed": [],
-      "skipped": [],
-      "checked_at": "2026-12-19T02:42:35Z",
+      "checked_at": "2026-12-19T08:46:59Z",
       "window_local": "02:00-03:00",
       "window_tz": "America/Chicago",
       "window_utc": "08:00-09:00 UTC",
-      "maintenance": false
+      "maintenance": true,
+      "newest": null,
+      "late": [],
+      "failed": [],
+      "healed": [],
+      "skipped": [
+        {
+          "workflow": "-",
+          "reason": "maintenance window: status only"
+        }
+      ]
     }
   ]
 }
