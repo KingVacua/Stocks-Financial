@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "KingVacua/Stocks-Financial",
-  "changed_at": "2026-12-21T00:40:04Z",
+  "changed_at": "2026-12-21T03:55:29Z",
   "maintenance": false,
   "window_local": "02:00-03:00",
   "window_tz": "America/Chicago",
@@ -11,15 +11,22 @@
       "repo": "KingVacua/Stocks-Financial",
       "newest": {
         "workflow": "self-check",
-        "sha": "12c007d",
+        "sha": "a10a0df",
         "conclusion": "in_progress",
-        "started_at": "2026-12-21T00:39:50Z"
+        "started_at": "2026-12-21T03:55:18Z"
       },
-      "late": [],
+      "late": [
+        {
+          "workflow": "heal missed schedules",
+          "file": "heal-schedules.yml",
+          "last": "2026-12-21T00:39:26Z",
+          "reason": "quiet for 196 minutes"
+        }
+      ],
       "failed": [],
       "healed": [],
       "skipped": [],
-      "checked_at": "2026-12-21T00:40:04Z",
+      "checked_at": "2026-12-21T03:55:29Z",
       "window_local": "02:00-03:00",
       "window_tz": "America/Chicago",
       "window_utc": "08:00-09:00 UTC",
