@@ -11,6 +11,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,6 +25,8 @@ jobs:
       - run: pip install pytest==9.2.0
       - run: pytest -q
   secrets:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
