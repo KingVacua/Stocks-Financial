@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "KingVacua/Stocks-Financial",
-  "changed_at": "2026-12-24T05:27:03Z",
+  "changed_at": "2026-12-24T07:55:56Z",
   "maintenance": false,
   "window_local": "02:00-03:00",
   "window_tz": "America/Chicago",
@@ -10,28 +10,33 @@
     {
       "repo": "KingVacua/Stocks-Financial",
       "newest": {
-        "workflow": "self-check",
-        "sha": "353d025",
-        "conclusion": "in_progress",
-        "started_at": "2026-12-24T05:26:31Z"
+        "workflow": "heal missed schedules",
+        "sha": "a180fb8",
+        "conclusion": "pending",
+        "started_at": "2026-12-24T07:55:48Z"
       },
       "late": [],
-      "failed": [
+      "failed": [],
+      "healed": [],
+      "skipped": [
         {
-          "workflow": "heal missed schedules",
-          "run_id": 51517660497,
-          "conclusion": "failure"
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
         }
       ],
-      "healed": [
-        {
-          "workflow": "heal missed schedules",
-          "action": "rerun",
-          "run_id": 51517660497
-        }
-      ],
-      "skipped": [],
-      "checked_at": "2026-12-24T05:27:03Z",
+      "checked_at": "2026-12-24T07:55:56Z",
       "window_local": "02:00-03:00",
       "window_tz": "America/Chicago",
       "window_utc": "08:00-09:00 UTC",
