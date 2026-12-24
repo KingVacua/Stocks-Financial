@@ -12,5 +12,7 @@
     "heal|KingVacua/Stocks-Financial|.github/workflows/heal-schedules.yml": "2026-12-24T02:03:17Z",
     "heal|KingVacua/Stocks-Financial|.github/workflows/self-check.yml": "2026-12-23T23:50:24Z"
   },
-  "reruns": {}
+  "reruns": {
+    "KingVacua/Stocks-Financial|heal missed schedules|51517660497": "2026-12-24T05:27:03Z"
+  }
 }
