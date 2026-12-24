@@ -1,29 +1,58 @@
 {
   "schema_version": 1,
   "repo": "KingVacua/Stocks-Financial",
-  "changed_at": "2026-12-24T08:46:12Z",
-  "maintenance": true,
+  "changed_at": "2026-12-24T12:44:26Z",
+  "maintenance": false,
   "window_local": "02:00-03:00",
   "window_tz": "America/Chicago",
   "window_utc": "08:00-09:00 UTC",
   "repos": [
     {
       "repo": "KingVacua/Stocks-Financial",
-      "checked_at": "2026-12-24T08:46:12Z",
-      "window_local": "02:00-03:00",
-      "window_tz": "America/Chicago",
-      "window_utc": "08:00-09:00 UTC",
-      "maintenance": true,
-      "newest": null,
+      "newest": {
+        "workflow": "self-check",
+        "sha": "d32177d",
+        "conclusion": "in_progress",
+        "started_at": "2026-12-24T12:43:56Z"
+      },
       "late": [],
       "failed": [],
       "healed": [],
       "skipped": [
         {
           "workflow": "-",
-          "reason": "maintenance window: status only"
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
+        },
+        {
+          "workflow": "-",
+          "reason": "skipped a run with an unreadable workflow path"
         }
-      ]
+      ],
+      "checked_at": "2026-12-24T12:44:26Z",
+      "window_local": "02:00-03:00",
+      "window_tz": "America/Chicago",
+      "window_utc": "08:00-09:00 UTC",
+      "maintenance": false
     }
   ]
 }
