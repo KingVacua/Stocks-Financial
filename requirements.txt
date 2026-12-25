@@ -1,2 +1,2 @@
-alpaca-py
-pytest
+alpaca-py==0.45.0
+pytest==9.2.0
